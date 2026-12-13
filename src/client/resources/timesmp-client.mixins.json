@@ -6,7 +6,8 @@
 		"MinecraftProfileTextureMixin",
 		"SessionServiceMixin262",
 		"SessionServiceMixin263",
-		"SkinTextureDownloaderMixin"
+		"SkinTextureDownloaderMixin",
+		"ChatHudToggleMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

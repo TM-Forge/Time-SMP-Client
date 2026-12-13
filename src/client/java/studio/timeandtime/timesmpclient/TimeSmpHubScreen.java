@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
  * with no arguments so the server offers the TWhite names to click.
  */
 public final class TimeSmpHubScreen extends Screen {
+	private Button chatToggle;
+
 	public TimeSmpHubScreen() {
 		super(Component.literal("§6§lTime SMP Quick Hub"));
 	}
@@ -67,6 +69,22 @@ public final class TimeSmpHubScreen extends Screen {
 		// Row 6: TPA — opens the vanilla /tpa flow (server lists the TWhite names).
 		int r6 = r5 + bh + gapY;
 		addCmd(left, r6, bw * 3 + gapX * 2, bh, "§5TPA", "tpa");
+
+		// Row 7: show/hide the chat HUD (persisted across restarts). Only the
+		// HUD drawing is hidden — the server-side chat setting is untouched.
+		int r7 = r6 + bh + gapY;
+		this.chatToggle = Button.builder(chatToggleLabel(), btn -> {
+			boolean hidden = TimeSmpClientConfig.toggleChatHud();
+			btn.setMessage(chatToggleLabel());
+			TimeSmpClient.LOGGER.info("[timesmp-client] Chat HUD {}", hidden ? "hidden" : "shown");
+		}).bounds(left, r7, bw * 3 + gapX * 2, bh).build();
+		this.addRenderableWidget(this.chatToggle);
+	}
+
+	private static Component chatToggleLabel() {
+		boolean hidden = TimeSmpClientConfig.isChatHudHidden();
+		return Component.literal(hidden ? "§cChat HUD: ซ่อนอยู่ §7(กดเพื่อแสดง)"
+				: "§aChat HUD: แสดงอยู่ §7(กดเพื่อซ่อน)");
 	}
 
 	private void addCmd(int x, int y, int w, int h, String label, String command) {
