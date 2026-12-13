@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -23,6 +24,17 @@ public final class TimeSmpClient implements ClientModInitializer {
 	 * locked to {@code M}.
 	 */
 	public static KeyMapping openHubKey;
+
+	/** True while connected to a server whose tab header says "Time SMP". */
+	private static volatile boolean onTimeSmp;
+
+	public static boolean isOnTimeSmp() {
+		return onTimeSmp;
+	}
+
+	public static void setOnTimeSmp(boolean value) {
+		onTimeSmp = value;
+	}
 
 	private static Method setScreenMethod;
 	private static Field screenField;
@@ -81,6 +93,11 @@ public final class TimeSmpClient implements ClientModInitializer {
 				}
 			}
 		});
+
+		// Forget the Time SMP flag when the connection ends so the tweaks never
+		// leak into another server joined in the same session.
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> setOnTimeSmp(false));
+
 		LOGGER.info("[timesmp-client] Initialized TimeSMP Skin & Quick Hub Client Mod (rebindable key, default M)");
 	}
 }

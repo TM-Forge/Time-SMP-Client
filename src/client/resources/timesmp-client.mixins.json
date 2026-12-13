@@ -8,7 +8,9 @@
 		"SessionServiceMixin263",
 		"SkinTextureDownloaderMixin",
 		"ChatHudToggleMixin",
-		"InsecureChatWarningMixin"
+		"InsecureChatWarningMixin",
+		"TimeSmpTabListMixin",
+		"UnverifiedChatIndicatorMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
