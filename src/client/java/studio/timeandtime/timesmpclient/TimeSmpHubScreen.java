@@ -60,11 +60,12 @@ public final class TimeSmpHubScreen extends Screen {
 			TimeSmpClient.openScreen(this.minecraft, new QuickSellAhScreen(this, true));
 		}).bounds(right, r4, bw, bh).build());
 
-		// Row 5: Order + Map — mirroring the TML Android SMP hub; Order runs /order.
+		// Row 5: Order / Map / Duel — mirroring the TML Android SMP hub; Order
+		// runs /order and Duel opens the /duel lobby where challenges are accepted.
 		int r5 = r4 + bh + gapY;
 		addCmd(left, r5, bw, bh, "§dOrder", "order");
-		int mapW = (right + bw) - mid;
-		addCmd(mid, r5, mapW, bh, "§aMap", "map");
+		addCmd(mid, r5, bw, bh, "§aMap", "map");
+		addCmd(right, r5, bw, bh, "§cDuel", "duel");
 
 		// Row 6: TPA — opens the vanilla /tpa flow (server lists the TWhite names).
 		int r6 = r5 + bh + gapY;
