@@ -12,10 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: [ 26.2, 26.3 ]
+        mc: [ 26.3 ]
         include:
-          - mc: 26.2
-            fabric_api: 0.161.0+26.2
           - mc: 26.3
             fabric_api: 0.165.2+26.3
     runs-on: ubuntu-latest
@@ -59,7 +57,6 @@ jobs:
         run: |
           mkdir -p dist
           cp artifacts/timesmp-client-mc26.3/timesmp-client.jar dist/timesmp-client-mc26.3.jar
-          cp artifacts/timesmp-client-mc26.2/timesmp-client.jar dist/timesmp-client-mc26.2.jar
           ls -lh dist
 
       - name: Publish to GitHub Releases
@@ -73,5 +70,5 @@ jobs:
           else
             gh release create "$TAG" --title "TimeSMP Client Latest" --notes "$NOTES"
           fi
-          gh release upload "$TAG" dist/timesmp-client-mc26.3.jar dist/timesmp-client-mc26.2.jar --clobber
+          gh release upload "$TAG" dist/timesmp-client-mc26.3.jar --clobber
           echo "Published: $(gh release view "$TAG" --json url --jq .url)"

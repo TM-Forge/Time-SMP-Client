@@ -7,7 +7,6 @@ def mcVersion = (project.findProperty('minecraft_version') ?: '26.3').toString()
 def loaderVersion = (project.findProperty('loader_version') ?: '0.20.1').toString()
 
 def fabricApiFor = [
-	'26.2': (String) project.findProperty('fabric_api_26_2'),
 	'26.3': (String) project.findProperty('fabric_api_26_3'),
 ]
 def fabApiVersion = project.hasProperty('fabric_api_version')
