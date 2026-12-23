@@ -2,9 +2,9 @@ name: Build Client
 
 on:
   push:
-    branches: [ client ]
+    branches: [ main ]
   pull_request:
-    branches: [ client ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
