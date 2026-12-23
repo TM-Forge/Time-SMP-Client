@@ -66,9 +66,9 @@ jobs:
           TAG="client-latest"
           NOTES="Automated build of timesmp-client (${GITHUB_SHA::7}) on $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "TimeSMP Client Latest" --notes "$NOTES"
+            gh release edit "$TAG" --title "Latest build" --notes "$NOTES"
           else
-            gh release create "$TAG" --title "TimeSMP Client Latest" --notes "$NOTES"
+            gh release create "$TAG" --title "Latest build" --notes "$NOTES"
           fi
           gh release upload "$TAG" dist/timesmp-client-mc26.3.jar --clobber
           echo "Published: $(gh release view "$TAG" --json url --jq .url)"
